@@ -1,210 +1,234 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { ArrowRight, FileText } from 'lucide-react';
-import TechTicker from './TechTicker';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, FileText } from 'lucide-react';
+import StippledHeadCanvas from './StippledHeadCanvas';
 
-// HeroCounter guaranteed never stuck at 0+
-function HeroCounter({ to, duration = 1.8 }) {
-  const [count, setCount] = useState(0);
-  const nodeRef = useRef(null);
-  const inView = useInView(nodeRef, { once: true, margin: '50px 0px' });
-
-  useEffect(() => {
-    if (typeof to !== 'number') return;
-    const fallback = setTimeout(() => setCount(to), 1200);
-    if (!inView) return () => clearTimeout(fallback);
-
-    let startTime = null;
-    let raf;
-    const animate = (timestamp) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(to * easeOut));
-      if (progress < 1) {
-        raf = requestAnimationFrame(animate);
-      } else {
-        setCount(to);
-      }
-    };
-    raf = requestAnimationFrame(animate);
-    return () => {
-      clearTimeout(fallback);
-      cancelAnimationFrame(raf);
-    };
-  }, [to, duration, inView]);
-
-  return <span ref={nodeRef} className="inline-block min-w-[1ch]">{count}</span>;
-}
+const TECH_ICONS = [
+  {
+    name: 'Kubernetes',
+    left: '8%',
+    top: '18%',
+    rotate: -14,
+    delay: 0,
+    bg: 'bg-[#326CE5]',
+    render: () => (
+      <svg viewBox="0 0 32 32" className="w-5 h-5 sm:w-7 sm:h-7 text-white" fill="none">
+        <path
+          d="M16 3.5L26.8 9.75V22.25L16 28.5L5.2 22.25V9.75L16 3.5Z"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <circle cx="16" cy="16" r="3.4" stroke="currentColor" strokeWidth="1.8" />
+        <path
+          d="M16 6.5V12.6M16 19.4V25.5M7.8 11.2L13 14.3M19 17.7L24.2 20.8M24.2 11.2L19 14.3M13 17.7L7.8 20.8"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: 'Python',
+    left: '21%',
+    top: '4%',
+    rotate: -8,
+    delay: 0.4,
+    bg: 'bg-white border border-zinc-200/80',
+    render: () => (
+      <svg viewBox="0 0 32 32" className="w-5 h-5 sm:w-7 sm:h-7" fill="none">
+        <path
+          d="M15.9 4C11.7 4 12 5.8 12 5.8V8.4H16.1V9.3H10.2C10.2 9.3 7.5 9 7.5 13.3C7.5 17.6 9.8 17.4 9.8 17.4H11.4V15.3C11.4 15.3 11.3 13 13.7 13H18.1C18.1 13 20.3 13 20.3 10.9V6.5C20.3 6.5 20.6 4 15.9 4ZM13.7 5.6C14.2 5.6 14.6 6 14.6 6.5C14.6 7 14.2 7.4 13.7 7.4C13.2 7.4 12.8 7 12.8 6.5C12.8 6 13.2 5.6 13.7 5.6Z"
+          fill="#3776AB"
+        />
+        <path
+          d="M16.1 28C20.3 28 20 26.2 20 26.2V23.6H15.9V22.7H21.8C21.8 22.7 24.5 23 24.5 18.7C24.5 14.4 22.2 14.6 22.2 14.6H20.6V16.7C20.6 16.7 20.7 19 18.3 19H13.9C13.9 19 11.7 19 11.7 21.1V25.5C11.7 25.5 11.4 28 16.1 28ZM18.3 26.4C17.8 26.4 17.4 26 17.4 25.5C17.4 25 17.8 24.6 18.3 24.6C18.8 24.6 19.2 25 19.2 25.5C19.2 26 18.8 26.4 18.3 26.4Z"
+          fill="#FFD43B"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: 'JavaScript',
+    left: '35%',
+    top: '12%',
+    rotate: -5,
+    delay: 0.8,
+    bg: 'bg-[#F7DF1E]',
+    render: () => (
+      <span className="font-display font-black text-sm sm:text-lg tracking-tighter text-[#181818] select-none translate-y-0.5 translate-x-0.5">
+        JS
+      </span>
+    ),
+  },
+  {
+    name: 'React',
+    left: '50%',
+    top: '3%',
+    rotate: 3,
+    delay: 0.2,
+    bg: 'bg-white border border-zinc-200/80',
+    render: () => (
+      <svg viewBox="0 0 32 32" className="w-5 h-5 sm:w-7 sm:h-7" fill="none">
+        <circle cx="16" cy="16" r="2.2" fill="#087EA4" />
+        <ellipse cx="16" cy="16" rx="11" ry="4.2" stroke="#087EA4" strokeWidth="1.6" />
+        <ellipse
+          cx="16"
+          cy="16"
+          rx="11"
+          ry="4.2"
+          transform="rotate(60 16 16)"
+          stroke="#087EA4"
+          strokeWidth="1.6"
+        />
+        <ellipse
+          cx="16"
+          cy="16"
+          rx="11"
+          ry="4.2"
+          transform="rotate(120 16 16)"
+          stroke="#087EA4"
+          strokeWidth="1.6"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: 'Go',
+    left: '65%',
+    top: '12%',
+    rotate: 7,
+    delay: 0.6,
+    bg: 'bg-[#00ADD8]',
+    render: () => (
+      <span className="font-display font-black italic text-sm sm:text-lg tracking-tight text-white select-none">
+        GO
+      </span>
+    ),
+  },
+  {
+    name: 'Docker',
+    left: '79%',
+    top: '4%',
+    rotate: -6,
+    delay: 1.0,
+    bg: 'bg-[#2496ED]',
+    render: () => (
+      <svg viewBox="0 0 32 32" className="w-5 h-5 sm:w-7 sm:h-7 text-white" fill="currentColor">
+        <path d="M18.2 12.2h2.4v2.3h-2.4v-2.3zm-3 0h2.4v2.3h-2.4v-2.3zm-3 0h2.4v2.3h-2.4v-2.3zm-3 0h2.4v2.3H9.2v-2.3zm3-2.8h2.4v2.3h-2.4V9.4zm3 0h2.4v2.3h-2.4V9.4zm3 0h2.4v2.3h-2.4V9.4zm-3-2.8h2.4v2.3h-2.4V6.6zM26.8 14.5c-.6-.4-1.9-.5-2.9-.3-.2-1.1-.8-2-1.7-2.6l-.6-.4-.4.6c-.5.8-.7 1.9-.5 2.8.1.4.3.9.6 1.2-.5.3-1.2.4-1.8.4H5.3l-.1.7c-.2 1.8.2 3.7 1.2 5.2 1.1 1.6 2.9 2.5 5.4 2.5 5.2 0 9.1-2.4 10.9-6.8.7 0 2.3.1 3.1-1.4.1-.1.3-.5.4-.8l.6-1.1z" />
+      </svg>
+    ),
+  },
+  {
+    name: 'TypeScript',
+    left: '91%',
+    top: '18%',
+    rotate: 12,
+    delay: 0.3,
+    bg: 'bg-white border border-zinc-200/80',
+    render: () => (
+      <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-[#3178C6] flex items-end justify-end p-1">
+        <span className="font-display font-bold text-[10px] sm:text-xs leading-none text-white select-none">
+          TS
+        </span>
+      </div>
+    ),
+  },
+];
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen bg-[#f5f2ec] text-[#1a1a1a] flex flex-col justify-between overflow-hidden pt-24 sm:pt-28 pb-4">
-      {/* Subtle technical background grid */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.04]"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, #1a1a1a 1px, transparent 1px),
-            linear-gradient(to bottom, #1a1a1a 1px, transparent 1px)
-          `,
-          backgroundSize: '48px 48px',
-        }}
-      />
+    <section className="relative min-h-[100svh] bg-[#f5f2ec] text-[#181818] flex flex-col items-center justify-start overflow-hidden pt-24 sm:pt-28 pb-6 px-4 sm:px-6">
+      {/* Subtle warm radial glow behind the portrait */}
+      <div className="absolute top-[52%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[420px] bg-white/50 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Ambient soft warm glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-[#c8a845]/10 rounded-full blur-3xl pointer-events-none" />
-
-      {/* Main hero body */}
-      <div className="max-w-7xl mx-auto px-6 w-full relative z-10 my-auto flex flex-col items-center text-center">
-        
-
-
-        {/* Top Status Pill Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
+      {/* Top Editorial Header */}
+      <div className="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center text-center">
+        <motion.h1
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-zinc-200/90 shadow-sm backdrop-blur-md mb-6"
+          transition={{ duration: 0.55 }}
+          className="font-serif font-normal text-5xl sm:text-6xl md:text-7xl tracking-[-0.02em] text-[#181818] leading-[1.02]"
         >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c8a845] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#c8a845]"></span>
-          </span>
-          <span className="font-mono text-xs text-zinc-700 tracking-tight uppercase">
-            Full-Stack Software Developer // Open to Roles &amp; Contracts
-          </span>
-        </motion.div>
+          Loko Israel,
+        </motion.h1>
 
-        {/* Hero Name & Title Display */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="w-full my-2 sm:my-3"
-        >
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-[-0.03em] text-ink leading-none font-display">
-            Loko <span className="font-serif italic font-normal text-accent">Israel</span>
-          </h1>
-        </motion.div>
-
-        {/* Value Proposition Headline */}
-        <motion.h2
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-ink font-normal tracking-tight mt-4 sm:mt-5 max-w-3xl leading-snug"
-        >
-          Engineering{' '}
-          <span className="font-serif italic text-accent font-normal text-xl sm:text-2xl md:text-3xl lg:text-4xl px-0.5">
-            production-grade
-          </span>{' '}
-          web applications, AI platforms &amp; scalable backend systems.
-        </motion.h2>
-
-        {/* Bio / Proof-focused Tagline */}
         <motion.p
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.35 }}
-          className="text-zinc-600 font-sans text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mt-4 mb-8"
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="mt-3 sm:mt-4 text-sm sm:text-base text-zinc-600 font-sans max-w-md leading-relaxed"
         >
-          Specializing in <strong className="text-ink font-medium">React, Next.js, TypeScript</strong>, and <strong className="text-ink font-medium">Python/Django</strong> with 40+ shipped applications, sub-second latency targets, and a focus on clean architecture.
+          Full-Stack Software Developer crafting production web apps, AI platforms &amp; scalable backends.
         </motion.p>
 
-        {/* Core Stack Pills */}
+        {/* Clean CTA Pill Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-2 mb-8 max-w-xl"
-        >
-          {['React.js', 'Next.js', 'TypeScript', 'Python', 'Django', 'PostgreSQL', 'Tailwind CSS'].map((tech) => (
-            <span
-              key={tech}
-              className="px-3 py-1 bg-white/90 border border-zinc-200/80 rounded-full text-xs font-mono text-zinc-700 shadow-sm"
-            >
-              {tech}
-            </span>
-          ))}
-        </motion.div>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
-          className="flex flex-wrap items-center justify-center gap-3.5 mb-8"
+          transition={{ duration: 0.55, delay: 0.18 }}
+          className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-2.5"
         >
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 bg-[#c8a845] hover:bg-[#b89738] text-[#1a1a1a] px-7 py-3 rounded-full text-sm font-semibold shadow-md shadow-[#c8a845]/20 hover:shadow-lg transition-all duration-200 group"
+            className="inline-flex items-center gap-1.5 bg-[#181818] hover:bg-[#2c2c2c] text-white px-5 py-2 rounded-full text-xs sm:text-sm font-medium shadow-sm transition-all duration-200 group"
           >
-            <span>Explore Work (15+ Live Apps)</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            <span>Explore Work</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
           <a
             href="/resume.pdf"
             download="Loko_Israel_Resume.pdf"
-            className="inline-flex items-center gap-2 bg-[#1a1a1a] hover:bg-[#2d2d2d] text-white px-6 py-3 rounded-full text-sm font-semibold shadow-sm hover:shadow transition-all duration-200"
+            className="inline-flex items-center gap-1.5 bg-white/85 hover:bg-white border border-zinc-200/90 text-zinc-800 px-4 py-2 rounded-full text-xs sm:text-sm font-medium shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-200"
           >
-            <FileText className="w-4 h-4 text-[#c8a845]" />
-            <span>Download Resume (PDF)</span>
+            <FileText className="w-3.5 h-3.5 text-[#c8a845]" />
+            <span>Resume</span>
           </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 bg-white/90 hover:bg-white border border-zinc-300 hover:border-zinc-400 text-zinc-800 px-6 py-3 rounded-full text-sm font-medium shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-200"
-          >
-            Get In Touch
-          </a>
-        </motion.div>
-
-        {/* By the Numbers - Proof of Work Stat Counters */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="w-full max-w-2xl mx-auto pt-6 border-t border-zinc-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 text-center mb-6"
-        >
-          <div>
-            <div className="text-3xl sm:text-4xl font-serif text-ink">
-              <HeroCounter to={40} />+
-            </div>
-            <div className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider mt-1">
-              Projects Shipped
-            </div>
-          </div>
-          <div>
-            <div className="text-3xl sm:text-4xl font-serif text-ink">
-              <HeroCounter to={2} />+
-            </div>
-            <div className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider mt-1">
-              Years Building
-            </div>
-          </div>
-          <div>
-            <div className="text-3xl sm:text-4xl font-serif text-ink">
-              <HeroCounter to={10} />+
-            </div>
-            <div className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider mt-1">
-              Core Technologies
-            </div>
-          </div>
-          <div>
-            <div className="text-3xl sm:text-4xl font-serif text-ink">
-              <HeroCounter to={15} />+
-            </div>
-            <div className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider mt-1">
-              Students Mentored
-            </div>
-          </div>
         </motion.div>
       </div>
 
-      {/* The Stack It Runs On - Tech Marquee */}
-      <div className="w-full relative z-20 mt-auto">
-        <TechTicker />
-      </div>
+      {/* Centerpiece: Interactive Dotted Head + Floating Tech Icons */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.7, delay: 0.22 }}
+        className="relative w-full max-w-[500px] sm:max-w-[620px] md:max-w-[700px] h-[340px] sm:h-[450px] md:h-[520px] mx-auto mt-8 sm:mt-12"
+      >
+        {/* Interactive Particle Canvas */}
+        <StippledHeadCanvas />
+
+        {/* Floating Tech App Icons Arc */}
+        <div className="absolute inset-0 pointer-events-none">
+          {TECH_ICONS.map((item) => (
+            <motion.div
+              key={item.name}
+              title={item.name}
+              style={{ left: item.left, top: item.top }}
+              initial={{ opacity: 0, y: 18, x: '-50%', rotate: item.rotate }}
+              animate={{
+                opacity: 1,
+                y: [0, -6, 0],
+                x: '-50%',
+                rotate: item.rotate,
+              }}
+              transition={{
+                opacity: { duration: 0.5, delay: 0.3 + item.delay * 0.15 },
+                y: {
+                  duration: 3.8 + item.delay * 0.4,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: item.delay,
+                },
+              }}
+              whileHover={{ scale: 1.12, y: -6, transition: { duration: 0.2 } }}
+              className={`pointer-events-auto absolute w-9 h-9 sm:w-12 sm:h-12 md:w-[54px] md:h-[54px] rounded-xl sm:rounded-2xl ${item.bg} shadow-[0_10px_24px_rgba(0,0,0,0.12)] flex items-center justify-center cursor-pointer transition-shadow hover:shadow-[0_14px_30px_rgba(0,0,0,0.18)]`}
+            >
+              {item.render()}
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 }

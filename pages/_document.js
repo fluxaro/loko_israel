@@ -5,12 +5,23 @@ export default function Document() {
     <Html lang="en">
       <Head>
         <meta charSet="UTF-8" />
-        <meta name="description" content="Loko Israel – Full-Stack Developer Portfolio" />
-        <meta name="keywords" content="Loko Israel, Full-Stack Developer, React, Next.js, Three.js, Portfolio" />
-        <meta property="og:title" content="Loko Israel | Full-Stack Developer" />
-        <meta property="og:description" content="Creator of Interactive, Futuristic Web Experiences" />
+        <meta name="description" content="Loko Israel – Full-Stack Software Developer engineering production web apps, AI platforms & scalable backend systems." />
+        <meta name="keywords" content="Loko Israel, Full-Stack Developer, React, Next.js, TypeScript, Python, Go, Kubernetes, Portfolio" />
+        <meta name="theme-color" content="#f5f2ec" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Loko Israel | Full-Stack Software Developer" />
+        <meta property="og:description" content="Engineering production web apps, AI platforms & scalable backend systems." />
+        <meta property="og:image" content="/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Loko Israel — Full-Stack Software Developer Portfolio" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Loko Israel | Full-Stack Software Developer" />
+        <meta name="twitter:description" content="Engineering production web apps, AI platforms & scalable backend systems." />
+        <meta name="twitter:image" content="/og-image.png" />
+        <meta name="twitter:image:alt" content="Loko Israel — Full-Stack Software Developer Portfolio" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="alternate icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" href="/favicon.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#c8a845"/>
-  <text x="32" y="45" font-family="Georgia, serif" font-size="36" font-weight="bold" fill="#1a1a1a" text-anchor="middle">DT</text>
+  <rect width="64" height="64" rx="16" fill="#181818"/>
+  <circle cx="32" cy="14" r="5.5" fill="#f5f2ec"/>
+  <circle cx="32" cy="50" r="5.5" fill="#f5f2ec"/>
+  <circle cx="14" cy="32" r="5.5" fill="#f5f2ec"/>
+  <circle cx="50" cy="32" r="5.5" fill="#f5f2ec"/>
+  <circle cx="32" cy="32" r="4.5" fill="#c8a845"/>
 </svg>

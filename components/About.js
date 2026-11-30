@@ -1,87 +1,213 @@
+import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { ArrowRight } from 'lucide-react';
+import { Sparkles, Code2, Layers, Cpu } from 'lucide-react';
 
-const CERTIFICATIONS = [
+const STICKER_BADGES = [
   {
-    title: 'Full Stack Web Development',
-    period: '2024–Present',
-    description: 'Hands-on architecture with React.js, Django, Python, TypeScript & REST APIs'
+    label: 'Full-Stack Systems',
+    bg: '#e9c46a',
+    text: '#181818',
+    rotate: '-1.5deg',
+    icon: Code2,
   },
   {
-    title: 'Frontend Development Specialization',
-    period: '2024',
-    description: 'Responsive component systems, Framer Motion micro-interactions & Web Vitals'
+    label: 'AI & Automation',
+    bg: '#2a9d8f',
+    text: '#ffffff',
+    rotate: '1.2deg',
+    icon: Sparkles,
   },
   {
-    title: 'AI Integration & Modern Systems',
-    period: '2025',
-    description: 'Production AI workflows, conversational agents & intelligent automation'
-  }
+    label: 'Clean Architecture',
+    bg: '#e76f51',
+    text: '#ffffff',
+    rotate: '-1deg',
+    icon: Layers,
+  },
+  {
+    label: 'UI & Performance',
+    bg: '#264653',
+    text: '#ffffff',
+    rotate: '1.5deg',
+    icon: Cpu,
+  },
 ];
 
+function PolaroidFrame({ caption, rotate, tapeLeft, tapeRight, children }) {
+  return (
+    <motion.div
+      whileHover={{ scale: 1.03, rotate: 0 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+      style={{ transform: `rotate(${rotate})` }}
+      className="relative bg-white p-2 sm:p-3 pb-6 sm:pb-8 rounded-[3px] shadow-[0_12px_30px_rgba(0,0,0,0.09)] border border-zinc-200/70 w-[140px] sm:w-[185px] lg:w-[195px] shrink-0 select-none"
+    >
+      {/* Top-left washi tape */}
+      <span
+        aria-hidden="true"
+        className="absolute -top-2.5 left-3 w-11 h-4 -rotate-[28deg] rounded-[1px] backdrop-blur-[1px] shadow-xs pointer-events-none"
+        style={{ backgroundColor: tapeLeft }}
+      />
+      {/* Top-right washi tape */}
+      <span
+        aria-hidden="true"
+        className="absolute -top-2.5 right-3 w-11 h-4 rotate-[26deg] rounded-[1px] backdrop-blur-[1px] shadow-xs pointer-events-none"
+        style={{ backgroundColor: tapeRight }}
+      />
+
+      <div className="w-full aspect-[4/4.3] overflow-hidden bg-zinc-100 rounded-[2px]">
+        {children}
+      </div>
+
+      <p className="font-script text-zinc-600 text-sm sm:text-base text-center mt-2 leading-none">
+        {caption}
+      </p>
+    </motion.div>
+  );
+}
+
 export default function About() {
-  const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
+  const [ref, inView] = useInView({ threshold: 0.12, triggerOnce: true });
 
   return (
-    <section id="about" ref={ref} className="py-24 sm:py-28 bg-white relative overflow-hidden">
-      <div className="absolute top-0 inset-x-0 h-px bg-gray-200" />
+    <section
+      id="about"
+      ref={ref}
+      className="relative py-20 sm:py-28 overflow-hidden border-t border-zinc-200/80"
+      style={{
+        backgroundColor: '#faf8f4',
+        backgroundImage:
+          'repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(24, 24, 24, 0.065) 31px, rgba(24, 24, 24, 0.065) 32px)',
+      }}
+    >
+      {/* Subtle top-left handwritten margin note */}
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 relative z-10">
+        <div className="mb-8 sm:mb-4">
+          <span className="font-script text-lg sm:text-xl text-zinc-500 inline-block -rotate-3">
+            about me!
+          </span>
+        </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="relative"
+          transition={{ duration: 0.65 }}
+          className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-8"
         >
-          <div className="relative z-10">
-            {/* Bio Section */}
-            <div className="max-w-3xl mb-12 sm:mb-14">
-              <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-2 font-medium">
-                Introduction
-              </span>
-              <h2 className="font-serif italic text-4xl lg:text-5xl text-ink mb-6">
-                About Me
-              </h2>
+          {/* Left Polaroid: Portrait (Desktop) */}
+          <div className="hidden lg:block lg:order-1">
+            <PolaroidFrame
+              caption="loko"
+              rotate="-4deg"
+              tapeLeft="rgba(165, 180, 252, 0.55)"
+              tapeRight="rgba(253, 230, 138, 0.6)"
+            >
+              <img
+                src="/images/about-portrait.jpg"
+                alt="Loko Israel portrait"
+                className="w-full h-full object-cover"
+              />
+            </PolaroidFrame>
+          </div>
 
-              <p className="text-gray-700 text-base sm:text-lg leading-relaxed font-normal">
-                Full-Stack Developer with 2+ years of experience engineering production-grade web applications, AI platforms, and scalable backend systems using React, Next.js, TypeScript, and Python/Django. Specialized in architecting secure, responsive software from database schema to automated CI/CD deployment with strict sub-second latency targets. Passionate about solving real-world friction through clean code and user-centered design.
-              </p>
+          {/* Center Bio + Sticker Badges */}
+          <div className="order-1 lg:order-2 max-w-xl text-center flex flex-col items-center">
+            {/* Hand-drawn style "what's up" box */}
+            <div className="inline-block px-5 py-1.5 mb-7 border-[1.5px] border-[#181818] rounded-[4px] bg-[#faf8f4] shadow-[2px_2px_0px_rgba(24,24,24,0.85)] -rotate-[0.6deg]">
+              <span className="font-sans text-lg sm:text-xl font-medium tracking-tight text-[#181818]">
+                what&apos;s up
+              </span>
             </div>
 
-            {/* Certifications & Professional Development (Single line per cert) */}
-            <div className="pt-10 border-t border-gray-100 max-w-4xl">
-              <div className="mb-6">
-                <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-1">Continuous Learning</span>
-                <h3 className="font-serif italic text-2xl sm:text-3xl text-ink">
-                  Professional Development &amp; Certifications
-                </h3>
-              </div>
+            {/* Handwritten-style bio */}
+            <p className="font-script text-2xl sm:text-[29px] text-[#222222] leading-[1.48] tracking-wide mb-9 px-2">
+              I&apos;m a full-stack developer who gets a little too excited about turning
+              complicated systems into simple, fast software. ✨ I care about clean
+              architecture, the edge cases everyone forgets, and shipping products that
+              genuinely make someone&apos;s day easier. 🚀
+            </p>
 
-              <div className="space-y-3">
-                {CERTIFICATIONS.map((cert) => (
-                  <div key={cert.title} className="flex flex-col sm:flex-row sm:items-baseline justify-between py-2 border-b border-gray-100 text-sm gap-1">
-                    <div className="text-gray-700">
-                      <strong className="text-ink font-medium">{cert.title}</strong>
-                      <span className="text-gray-400 mx-2 hidden sm:inline">·</span>
-                      <span className="text-gray-500 text-xs sm:text-sm">{cert.description}</span>
-                    </div>
-                    <span className="font-mono text-xs text-gray-400 shrink-0">
-                      [{cert.period}]
+            {/* Torn-tape Sticker Badges */}
+            <div className="flex flex-wrap items-center justify-center gap-3 max-w-lg">
+              {STICKER_BADGES.map((badge) => {
+                const Icon = badge.icon;
+                return (
+                  <div
+                    key={badge.label}
+                    style={{ transform: `rotate(${badge.rotate})` }}
+                    className="inline-flex items-center gap-1.5 group transition-transform duration-200 hover:scale-105 hover:rotate-0"
+                  >
+                    <span
+                      className="px-4 py-2 text-xs sm:text-sm font-sans font-semibold tracking-tight shadow-[0_3px_10px_rgba(0,0,0,0.08)]"
+                      style={{
+                        backgroundColor: badge.bg,
+                        color: badge.text,
+                        clipPath:
+                          'polygon(2% 4%, 98% 1%, 99% 25%, 97% 50%, 99% 76%, 97% 97%, 3% 99%, 1% 74%, 3% 48%, 1% 22%)',
+                      }}
+                    >
+                      {badge.label}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.08)]"
+                      style={{
+                        backgroundColor: badge.bg,
+                        color: badge.text,
+                        clipPath:
+                          'polygon(4% 2%, 96% 4%, 98% 52%, 95% 97%, 5% 95%, 2% 48%)',
+                      }}
+                    >
+                      <Icon className="w-4 h-4" />
                     </span>
                   </div>
-                ))}
-              </div>
+                );
+              })}
             </div>
+          </div>
 
-            <div className="mt-12">
-              <button
-                onClick={() => document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' })}
-                className="inline-flex items-center gap-2 text-ink hover:text-accent transition-colors font-medium text-sm"
-              >
-                View Academic Background <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
+          {/* Mobile/Tablet Side-by-Side Polaroid Pair */}
+          <div className="order-2 flex lg:hidden items-center justify-center gap-4 sm:gap-8 mt-2">
+            <PolaroidFrame
+              caption="loko"
+              rotate="-4deg"
+              tapeLeft="rgba(165, 180, 252, 0.55)"
+              tapeRight="rgba(253, 230, 138, 0.6)"
+            >
+              <img
+                src="/images/about-portrait.jpg"
+                alt="Loko Israel portrait"
+                className="w-full h-full object-cover"
+              />
+            </PolaroidFrame>
+            <PolaroidFrame
+              caption="my workspace"
+              rotate="4.5deg"
+              tapeLeft="rgba(165, 180, 252, 0.55)"
+              tapeRight="rgba(253, 230, 138, 0.6)"
+            >
+              <img
+                src="/images/about-workspace.jpg"
+                alt="Developer desk workspace"
+                className="w-full h-full object-cover"
+              />
+            </PolaroidFrame>
+          </div>
+
+          {/* Right Polaroid: Workspace (Desktop) */}
+          <div className="hidden lg:block lg:order-3">
+            <PolaroidFrame
+              caption="my workspace"
+              rotate="4.5deg"
+              tapeLeft="rgba(165, 180, 252, 0.55)"
+              tapeRight="rgba(253, 230, 138, 0.6)"
+            >
+              <img
+                src="/images/about-workspace.jpg"
+                alt="Developer desk workspace"
+                className="w-full h-full object-cover"
+              />
+            </PolaroidFrame>
           </div>
         </motion.div>
       </div>

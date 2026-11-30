@@ -32,14 +32,14 @@ export default function Home() {
         {/* 2. Featured Projects with Live Previews */}
         <Projects />
 
-        {/* 3. Startups / Ryport Deep-Dive */}
+        {/* 3. About Me (Notebook Editorial Section) */}
+        <About />
+
+        {/* 4. Startups / Ryport Deep-Dive */}
         <Startups />
 
-        {/* 4. Core Technologies Compact Grid */}
+        {/* 5. Core Technologies Compact Grid */}
         <Skills />
-
-        {/* 5. About Me (Condensed Bio & Certifications) */}
-        <About />
 
         {/* 6. Education (Condensed 3-Line Card) */}
         <Education />
