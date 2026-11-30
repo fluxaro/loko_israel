@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Search, ExternalLink, Code2, Sparkles, Filter, Layers, ArrowRight } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import PageHero from '../components/PageHero';
 import Footer from '../components/Footer';
 
 const ALL_PROJECTS = [
@@ -183,28 +184,16 @@ export default function ProjectsPage() {
 
       <Navbar />
 
-      <main className="pt-28 lg:pt-36 bg-[#f5f2ec] min-h-screen text-[#1a1a1a]">
-        
-        {/* Page Hero Header */}
-        <section className="max-w-7xl mx-auto px-6 mb-12">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-zinc-200/80 shadow-sm text-xs font-mono text-zinc-600 mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#c8a845]" />
-              <span>PRODUCTION SHOWCASE // {ALL_PROJECTS.length} SHIPPED APPS</span>
-            </div>
-
-            <h1 className="font-serif italic text-5xl sm:text-7xl lg:text-8xl text-ink leading-[1.05] tracking-tight mb-6">
-              Featured Work &amp; <span className="text-[#c8a845] font-normal not-italic font-display">Systems</span>
-            </h1>
-
-            <p className="text-lg sm:text-xl text-zinc-600 leading-relaxed font-sans max-w-2xl">
-              A curated catalog of full-stack platforms, developer tools, e-commerce engines, and AI integrations engineered for scalability and real-world utility.
-            </p>
-          </div>
-        </section>
+      <main className="bg-[#f5f2ec] min-h-screen text-[#181818]">
+        <PageHero
+          badge={`Production Showcase · ${ALL_PROJECTS.length} Shipped Apps`}
+          title="Featured Work &"
+          accent="Systems"
+          description="A curated catalog of end-to-end platforms, developer tools, e-commerce engines, and AI integrations engineered for scalability and real-world utility."
+        />
 
         {/* Filter and Search Bar */}
-        <section className="max-w-7xl mx-auto px-6 mb-12">
+        <section className="max-w-7xl mx-auto px-6 pt-10 mb-12">
           <div className="p-4 sm:p-6 bg-white border border-zinc-200/90 rounded-2xl shadow-sm flex flex-col lg:flex-row items-center justify-between gap-4">
             
             {/* Category Filter Pills */}

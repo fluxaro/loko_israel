@@ -22,6 +22,7 @@ import {
   BarChart3,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import PageHero from '../components/PageHero';
 import Footer from '../components/Footer';
 
 function proxyUrl(url) {
@@ -81,66 +82,28 @@ export default function StartupPage() {
 
       <Navbar />
 
-      <main className="pt-28 lg:pt-36 bg-[#f5f2ec] min-h-screen text-[#1a1a1a]">
-        {/* Back Link & Header */}
-        <section className="max-w-7xl mx-auto px-6 sm:px-8 mb-12 sm:mb-16">
-          <Link
-            href="/#startups"
-            className="inline-flex items-center gap-2 text-xs font-mono text-zinc-500 hover:text-zinc-950 transition-colors mb-8 group"
+      <main className="bg-[#f5f2ec] min-h-screen text-[#181818]">
+        <PageHero
+          badge="Co-Founded Venture · African Fintech"
+          title="Ryport."
+          description="An African financial ecosystem making your business run smoothly. Smart financial intelligence tailored for Nigeria with kobo-precision accounting, automatic bank SMS alert parsing, and real-time AI CFO insights."
+        >
+          <a
+            href="https://www.ryport.com.ng/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 bg-[#181818] hover:bg-[#2c2c2c] text-white px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all group"
           >
-            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
-            <span>BACK TO HOME</span>
-          </Link>
-
-          <div className="flex flex-col items-start max-w-4xl">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-zinc-200/80 shadow-sm text-xs font-mono text-zinc-600 mb-6"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#c8a845]" />
-              <span>CO-FOUNDED VENTURE // AFRICAN FINTECH</span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-serif italic text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-ink leading-[0.95] mb-6"
-            >
-              Ryport.
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="font-sans text-lg sm:text-xl md:text-2xl text-zinc-700 leading-relaxed font-normal mb-8 max-w-3xl"
-            >
-              An African financial ecosystem making your business run smoothly. Smart financial intelligence tailored for Nigeria with kobo-precision accounting, automatic bank SMS alert parsing, and real-time AI CFO insights.
-            </motion.p>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="https://www.ryport.com.ng/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-ink hover:bg-[#c8a845] text-white hover:text-ink font-mono text-xs font-bold uppercase tracking-wider transition-colors shadow-md group"
-              >
-                <span>Visit ryport.com.ng</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-
-              <span className="font-mono text-xs text-zinc-500">
-                Founding Engineer &amp; Co-Founder
-              </span>
-            </div>
-          </div>
-        </section>
+            <span>Visit ryport.com.ng</span>
+            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+          <span className="px-4 py-2 rounded-full bg-white/85 border border-zinc-200/80 font-mono text-xs text-zinc-600">
+            Founding Engineer &amp; Co-Founder
+          </span>
+        </PageHero>
 
         {/* 4 Metric Callout Strip */}
-        <section className="max-w-7xl mx-auto px-6 sm:px-8 mb-16 sm:mb-20">
+        <section className="max-w-7xl mx-auto px-6 sm:px-8 pt-12 mb-16 sm:mb-20">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
             <div className="p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
               <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-widest block mb-1">PRICING</span>

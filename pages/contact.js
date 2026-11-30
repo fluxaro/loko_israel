@@ -7,6 +7,7 @@ import {
   ArrowUpRight, MessageSquare, ChevronDown, Sparkles 
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import PageHero from '../components/PageHero';
 import Footer from '../components/Footer';
 
 const FORMSPREE_URL = 'https://formspree.io/f/xzdkpanq';
@@ -80,28 +81,16 @@ export default function ContactPage() {
 
       <Navbar />
 
-      <main className="pt-28 lg:pt-36 bg-[#f5f2ec] min-h-screen text-[#1a1a1a]">
-        
-        {/* Page Hero Header */}
-        <section className="max-w-7xl mx-auto px-6 mb-16">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-zinc-200/80 shadow-sm text-xs font-mono text-zinc-600 mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#c8a845] animate-pulse" />
-              <span>COMMUNICATION // OPEN TO OPPORTUNITIES</span>
-            </div>
-
-            <h1 className="font-serif italic text-5xl sm:text-7xl lg:text-8xl text-ink leading-[1.05] tracking-tight mb-6">
-              Let&apos;s Start a <span className="text-[#c8a845] font-normal not-italic font-display">Conversation</span>
-            </h1>
-
-            <p className="text-lg sm:text-xl text-zinc-600 leading-relaxed font-sans max-w-3xl">
-              Whether you need to engineer a new web application from ground zero, optimize existing backend infrastructure, or explore full-time software engineering roles, I&apos;d love to connect.
-            </p>
-          </div>
-        </section>
+      <main className="bg-[#f5f2ec] min-h-screen text-[#181818]">
+        <PageHero
+          badge="Open to Opportunities"
+          title="Let's Start a"
+          accent="Conversation"
+          description="Whether you need to engineer a new web application from ground zero, optimize existing backend infrastructure, or explore software engineering roles, I'd love to connect."
+        />
 
         {/* Contact Form & Direct Details Grid */}
-        <section className="max-w-7xl mx-auto px-6 mb-24">
+        <section className="max-w-7xl mx-auto px-6 pt-12 mb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             
             {/* Left Column: Direct Info Cards */}
