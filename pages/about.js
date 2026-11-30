@@ -36,8 +36,8 @@ export default function AboutPage() {
   return (
     <>
       <Head>
-        <title>Journey &amp; About | Loko Israel — Full-Stack Developer</title>
-        <meta name="description" content="Explore the journey, philosophy, experience, and academic background of Loko Israel — Full-Stack Developer." />
+        <title>Journey &amp; About | Loko Israel — Software Engineer</title>
+        <meta name="description" content="Explore the journey, philosophy, experience, and academic background of Loko Israel — Software Engineer." />
       </Head>
 
       <Navbar />
@@ -72,7 +72,7 @@ export default function AboutPage() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-lg sm:text-xl text-zinc-600 leading-relaxed font-sans max-w-3xl"
             >
-              I am <strong className="text-ink font-semibold">Loko Israel</strong> — a Full-Stack Software Developer and Computer Science undergraduate dedicated to crafting scalable web applications, robust backend infrastructure, and AI-powered platforms.
+              I am <strong className="text-ink font-semibold">Loko Israel</strong> — a Software Engineer and Computer Science undergraduate dedicated to crafting scalable web applications, robust backend infrastructure, and AI-powered platforms.
             </motion.p>
           </div>
         </section>

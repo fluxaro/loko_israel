@@ -46,7 +46,7 @@ export default function Footer() {
       actionUrl: 'mailto:israelloko65@gmail.com?subject=Project%20Scope%20Inquiry',
     },
     hire: {
-      text: "Looking for a seasoned Full-Stack Engineer with React, Next.js, TypeScript, and Python/Django expertise? Let's discuss contracts, engineering roles, and team impact.",
+      text: "Looking for a seasoned Software Engineer with React, Next.js, TypeScript, and Python/Django expertise? Let's discuss contracts, engineering roles, and team impact.",
       buttonText: 'Discuss Roles',
       actionUrl: 'mailto:israelloko65@gmail.com?subject=Role%20/%20Contract%20Opportunity',
     },

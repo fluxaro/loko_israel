@@ -223,7 +223,7 @@ export default function WhyTech() {
                   <span className="font-medium text-sm">LI</span>
                 </div>
                 <p className="text-sm font-medium text-ink">Loko Israel</p>
-                <p className="text-xs text-gray-500 mt-0.5">Full-Stack Developer &amp; Instructor</p>
+                <p className="text-xs text-gray-500 mt-0.5">Software Engineer &amp; Instructor</p>
                 <a
                   href="https://github.com/loko-israel"
                   target="_blank"

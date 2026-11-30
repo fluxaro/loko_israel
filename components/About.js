@@ -121,7 +121,7 @@ export default function About() {
 
             {/* Handwritten-style bio */}
             <p className="font-script text-2xl sm:text-[29px] text-[#222222] leading-[1.48] tracking-wide mb-9 px-2">
-              I&apos;m a full-stack developer who gets a little too excited about turning
+              I&apos;m a software engineer who gets a little too excited about turning
               complicated systems into simple, fast software. ✨ I care about clean
               architecture, the edge cases everyone forgets, and shipping products that
               genuinely make someone&apos;s day easier. 🚀

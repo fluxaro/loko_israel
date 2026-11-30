@@ -160,7 +160,7 @@ export default function Hero() {
           transition={{ duration: 0.55, delay: 0.1 }}
           className="mt-3 sm:mt-4 text-sm sm:text-base text-zinc-600 font-sans max-w-md leading-relaxed"
         >
-          Full-Stack Software Developer crafting production web apps, AI platforms &amp; scalable backends.
+          Software Engineer crafting production web apps, AI platforms &amp; scalable backends.
         </motion.p>
 
         {/* Clean CTA Pill Buttons */}

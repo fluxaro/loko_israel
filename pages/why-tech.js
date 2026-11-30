@@ -13,7 +13,7 @@ export default function WhyTechPage() {
         <title>Why I Chose Technology | Loko Israel</title>
         <meta
           name="description"
-          content="A reflection on craft, curiosity, and the drive to build things that matter by Full-Stack Developer Loko Israel."
+          content="A reflection on craft, curiosity, and the drive to build things that matter by Software Engineer Loko Israel."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

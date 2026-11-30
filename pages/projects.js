@@ -177,7 +177,7 @@ export default function ProjectsPage() {
   return (
     <>
       <Head>
-        <title>Projects &amp; Work | Loko Israel — Full-Stack Developer</title>
+        <title>Projects &amp; Work | Loko Israel — Software Engineer</title>
         <meta name="description" content="Explore live full-stack applications, AI tools, and frontend systems built by Loko Israel." />
       </Head>
 

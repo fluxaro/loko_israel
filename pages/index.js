@@ -16,10 +16,10 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Loko Israel | Full-Stack Developer</title>
+        <title>Loko Israel | Software Engineer</title>
         <meta
           name="description"
-          content="Full-Stack Developer — Engineering production-grade web applications, AI platforms & scalable backend systems."
+          content="Software Engineer — Engineering production-grade web applications, AI platforms & scalable backend systems."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
