@@ -10,7 +10,6 @@ import {
   Layout,
   Layers,
   Rocket,
-  Terminal,
   GitBranch,
   ChevronDown,
   ChevronUp,
@@ -33,91 +32,38 @@ const PROJECT_LIST = [
     description:
       'A lightweight developer cloud and deployment platform for shipping production apps from GitHub. Automates runtime detection, build pipelines, TLS/HTTPS routing, encrypted secrets, one-click rollbacks, and live traffic/CPU metrics alongside CodePad, Storage, and Email APIs.',
     url: 'https://deplogram.app/',
-    highlights: [
-      'Automatic runtime detection, live build logs & one-click rollbacks',
-      'Auto-provisioned HTTPS/TLS routing with request, latency & CPU metrics',
-      'Built-in CodePad, encrypted .env secrets, Storage & transactional Email API',
-    ],
   },
   {
     title: 'Tachyon',
     category: 'backend',
-    previewMode: 'architecture',
-    tech: ['Go', 'Redis', 'Prometheus', 'OpenTelemetry', 'Authentication', 'SQLite / DB'],
+    tech: ['Go', 'Redis', 'Prometheus', 'OpenTelemetry', 'Authentication'],
     description:
       'A single-binary, self-hosted LLM/API gateway in Go with pre-first-byte failover, atomic Redis rate/budget limiting, inline streaming PII redaction, two-tier caching, and an embedded admin dashboard.',
     repoUrl: 'https://github.com/fluxaro/Tachyon',
-    endpoints: [
-      'GATEWAY  /v1/chat/completions  (pre-first-byte failover)',
-      'REDIS    /rate-limit           (atomic budget & quota)',
-      'STREAM   /pii-redaction        (inline streaming filter)',
-      'TELEMETRY /metrics             (Prometheus & OTel)',
-    ],
-    highlights: [
-      'Single-binary Go gateway with pre-first-byte provider failover',
-      'Atomic Redis rate/budget limiting & two-tier response caching',
-      'Inline streaming PII redaction with embedded admin dashboard',
-    ],
   },
   {
     title: 'Padly Desktop (Linux Receiver)',
     category: 'backend',
-    previewMode: 'architecture',
-    tech: ['Rust', 'Linux', 'Virtual Gamepad', 'Low-Latency', 'Open Source'],
+    tech: ['Rust', 'Linux', 'Virtual Gamepad', 'Low-Latency'],
     description:
       'PC receiver for the Padly mobile gamepad application. Turns incoming phone input into virtual Xbox 360 / DualShock 4 gamepads, mouse, and keyboard events on Linux with low-latency local transport.',
     repoUrl: 'https://github.com/fluxaro/Padly_linux_recoever',
-    endpoints: [
-      'INPUT    phone-stream    (low-latency local receiver)',
-      'GAMEPAD  virtual-device  (Xbox 360 / DualShock 4)',
-      'HID      system-events   (virtual mouse & keyboard)',
-      'RUNTIME  linux-native    (Rust system daemon)',
-    ],
-    highlights: [
-      'Emulates virtual Xbox 360 & DualShock 4 controllers on Linux',
-      'Maps mobile touch & sensor input to mouse and keyboard events',
-      'Written in Rust for native low-latency input processing',
-    ],
   },
   {
     title: 'FileVault',
     category: 'backend',
-    previewMode: 'architecture',
-    tech: ['Go', 'PostgreSQL', 'Docker', 'Authentication', 'Cloud Deployment'],
+    tech: ['Go', 'PostgreSQL', 'Docker', 'Authentication'],
     description:
       'A secure file storage backend in Go with PostgreSQL persistence, user authentication, containerized Docker setup, and cloud deployment support.',
     repoUrl: 'https://github.com/fluxaro/filevault',
-    endpoints: [
-      'AUTH     /auth/*      (user authentication & sessions)',
-      'STORAGE  /files/*     (secure file upload & retrieval)',
-      'DB       PostgreSQL   (metadata & access persistence)',
-      'DEPLOY   Docker       (containerized cloud runtime)',
-    ],
-    highlights: [
-      'Secure file storage backend engineered in Go',
-      'PostgreSQL metadata persistence with authenticated access control',
-      'Containerized with Docker for reliable cloud deployment',
-    ],
   },
   {
     title: 'System Design Roadmap',
     category: 'backend',
-    previewMode: 'architecture',
-    tech: ['System Design', 'Makefile', 'Runnable Labs', 'Case Studies', 'Open Source'],
+    tech: ['System Design', 'Makefile', 'Runnable Labs', 'Case Studies'],
     description:
       'An open-source, hands-on roadmap to mastering system design. Every concept includes the failure mode, real-world case study, and a runnable lab.',
     repoUrl: 'https://github.com/fluxaro/system_design',
-    endpoints: [
-      'MODULE   failure-modes  (real-world failure analysis)',
-      'LABS     make run-*     (reproducible hands-on labs)',
-      'STUDIES  case-studies   (production architecture deep-dives)',
-      'LICENSE  MIT            (open-source engineering roadmap)',
-    ],
-    highlights: [
-      'Hands-on system design roadmap with runnable labs via Makefile',
-      'Covers failure modes and real-world case studies per concept',
-      'Open-source (MIT License) architecture & reliability guide',
-    ],
   },
 
   // Start up
@@ -128,10 +74,6 @@ const PROJECT_LIST = [
     description:
       'An African financial ecosystem making your business run smoothly. Built as Co-Founder & Lead Architect — live fintech product serving Nigerian businesses with payments, invoicing, and financial operations.',
     url: 'https://www.ryport.com.ng/',
-    highlights: [
-      'Live fintech platform serving Nigerian businesses',
-      'End-to-end financial workflow & payment architecture',
-    ],
   },
 
   // Full Stack
@@ -281,74 +223,36 @@ function getTechList(tech) {
     .filter(Boolean);
 }
 
-function BackendArchitecturePreview({ project }) {
-  const techList = getTechList(project.tech);
+function getGitHubRepoPath(repoUrl) {
+  if (!repoUrl) return null;
+  const match = repoUrl.match(/github\.com\/([^/]+\/[^/?#]+)/i);
+  return match ? match[1].replace(/\.git$/, '') : null;
+}
+
+function GitHubRepoPreview({ project }) {
+  const repoPath = getGitHubRepoPath(project.repoUrl);
+  const ogImageUrl = repoPath
+    ? `https://opengraph.githubassets.com/1/${repoPath}`
+    : null;
+
   return (
-    <div className="absolute inset-0 bg-[#141414] text-zinc-100 p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
-      {/* Subtle grid background */}
-      <div
-        className="absolute inset-0 opacity-10 pointer-events-none"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 1px 1px, #c8a845 1px, transparent 0)',
-          backgroundSize: '20px 20px',
-        }}
-      />
-
-      {/* Top terminal bar */}
-      <div className="relative z-10 flex items-center justify-between border-b border-zinc-800 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-          <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#c8a845]" />
-          <span className="ml-2 font-mono text-[11px] text-zinc-400 uppercase tracking-wider">
-            system://architecture
-          </span>
+    <a
+      href={project.repoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group absolute inset-0 bg-[#f8f7f4] flex flex-col items-center justify-center p-4 sm:p-6"
+    >
+      {ogImageUrl && (
+        <div className="w-full h-full flex items-center justify-center overflow-hidden border border-gray-200 bg-white shadow-sm">
+          <img
+            src={ogImageUrl}
+            alt={`${project.title} GitHub repository`}
+            loading="lazy"
+            className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+          />
         </div>
-        <Terminal className="w-4 h-4 text-[#c8a845]" />
-      </div>
-
-      {/* Middle content: endpoints or highlights */}
-      <div className="relative z-10 my-auto py-4 space-y-3">
-        {project.endpoints && project.endpoints.length > 0 ? (
-          <div className="space-y-2">
-            <div className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-              Core Endpoints &amp; Modules
-            </div>
-            {project.endpoints.slice(0, 4).map((ep, i) => (
-              <div
-                key={i}
-                className="font-mono text-xs bg-zinc-900/90 border border-zinc-800 rounded-md px-3 py-2 text-zinc-300 truncate"
-              >
-                <span className="text-[#c8a845] mr-2">&gt;</span>
-                {ep}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="space-y-2">
-            <div className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-              System Overview
-            </div>
-            <p className="font-mono text-xs sm:text-sm text-zinc-300 leading-relaxed line-clamp-4">
-              {project.description}
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* Bottom stack strip */}
-      <div className="relative z-10 flex flex-wrap gap-1.5 pt-3 border-t border-zinc-800">
-        {techList.map((item) => (
-          <span
-            key={item}
-            className="font-mono text-[11px] px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-[#c8a845]"
-          >
-            {item}
-          </span>
-        ))}
-      </div>
-    </div>
+      )}
+    </a>
   );
 }
 
@@ -356,18 +260,17 @@ function ProjectPreview({ project }) {
   const [loaded, setLoaded] = useState(false);
   const timerRef = useRef(null);
 
-  const useArchitectureView =
-    project.previewMode === 'architecture' || !project.url;
+  const isGitHubOnly = !project.url && Boolean(project.repoUrl);
 
   useEffect(() => {
-    if (useArchitectureView) return;
+    if (isGitHubOnly) return;
     setLoaded(false);
     timerRef.current = setTimeout(() => setLoaded(true), 4000);
     return () => clearTimeout(timerRef.current);
-  }, [project.url, useArchitectureView]);
+  }, [project.url, isGitHubOnly]);
 
-  if (useArchitectureView) {
-    return <BackendArchitecturePreview project={project} />;
+  if (isGitHubOnly) {
+    return <GitHubRepoPreview project={project} />;
   }
 
   return (
@@ -428,7 +331,7 @@ function ProjectCard({ project, index }) {
   const detailsContent = (
     <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10 h-full">
       <div className="flex items-center justify-between gap-2 mb-3">
-        <span className="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-surface border border-gray-200 text-ink/80">
+        <span className="font-mono text-[11px] uppercase tracking-widest text-gray-400">
           {categoryLabel}
         </span>
         <span className="font-mono text-xs text-gray-400">{cardNumber}</span>
@@ -438,29 +341,15 @@ function ProjectCard({ project, index }) {
         {project.title}
       </h3>
 
-      <p className="text-gray-500 leading-relaxed mb-4 text-sm lg:text-base">
+      <p className="text-gray-500 leading-relaxed mb-5 text-sm lg:text-base">
         {project.description}
       </p>
-
-      {project.highlights && project.highlights.length > 0 && (
-        <ul className="space-y-1.5 mb-5">
-          {project.highlights.map((item, i) => (
-            <li
-              key={i}
-              className="text-xs font-mono text-gray-600 flex items-start gap-2"
-            >
-              <span className="text-accent mt-0.5">▪</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      )}
 
       <div className="flex flex-wrap gap-1.5 mb-6">
         {techList.map((item) => (
           <span
             key={item}
-            className="font-mono text-[11px] px-2.5 py-1 rounded bg-gray-100 text-gray-600"
+            className="font-mono text-[11px] px-2.5 py-1 bg-surface border border-gray-200/80 text-gray-600"
           >
             {item}
           </span>
@@ -484,10 +373,11 @@ function ProjectCard({ project, index }) {
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-500 font-mono text-xs inline-flex items-center gap-1.5 hover:text-ink transition-colors w-fit"
+            className="text-ink font-medium text-sm inline-flex items-center gap-1.5 hover:text-accent transition-colors w-fit"
           >
-            <GitBranch className="w-3.5 h-3.5" />
-            <span>Source Code</span>
+            <GitBranch className="w-4 h-4" />
+            <span>View on GitHub</span>
+            <ArrowUpRight className="w-4 h-4" />
           </a>
         )}
       </div>
@@ -501,13 +391,13 @@ function ProjectCard({ project, index }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -16 }}
       transition={{ duration: 0.4, delay: (index % INITIAL_VISIBLE) * 0.06 }}
-      className="relative overflow-hidden border border-gray-200 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+      className="relative overflow-hidden border border-gray-200 bg-white"
     >
       {isMobile ? (
         <div className="flex flex-col">
           <div
             className="relative w-full overflow-hidden border-b border-gray-200"
-            style={{ height: 230 }}
+            style={{ height: 220 }}
           >
             <ProjectPreview project={project} />
           </div>
@@ -516,7 +406,7 @@ function ProjectCard({ project, index }) {
       ) : (
         <div className="flex" style={{ minHeight: 400 }}>
           <div
-            className={`relative overflow-hidden w-[58%] flex-shrink-0 ${
+            className={`relative overflow-hidden w-[60%] flex-shrink-0 ${
               isEven
                 ? 'order-1 border-r border-gray-200'
                 : 'order-2 border-l border-gray-200'
@@ -526,7 +416,7 @@ function ProjectCard({ project, index }) {
           </div>
 
           <div
-            className={`relative overflow-hidden bg-white w-[42%] flex-shrink-0 ${
+            className={`relative overflow-hidden bg-white w-[40%] flex-shrink-0 ${
               isEven ? 'order-2' : 'order-1'
             }`}
           >
@@ -609,7 +499,7 @@ export default function Projects() {
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="flex flex-wrap items-center gap-2 sm:gap-3 mb-10 p-1.5 bg-white border border-gray-200 rounded-2xl w-fit shadow-sm"
+          className="flex flex-wrap items-center gap-2 sm:gap-3 mb-10 p-1.5 bg-white border border-gray-200 w-fit"
         >
           {CATEGORIES.map((cat) => {
             const Icon = cat.icon;
@@ -622,7 +512,7 @@ export default function Projects() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleCategoryChange(cat.id)}
-                className={`relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-colors ${
+                className={`relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 font-mono text-xs sm:text-sm font-medium transition-colors ${
                   isActive ? 'text-white' : 'text-gray-600 hover:text-ink'
                 }`}
               >
@@ -630,13 +520,13 @@ export default function Projects() {
                   <motion.span
                     layoutId="activeProjectCategory"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 bg-ink rounded-xl"
+                    className="absolute inset-0 bg-ink"
                   />
                 )}
                 <Icon className="w-3.5 h-3.5 relative z-10" />
                 <span className="relative z-10">{cat.label}</span>
                 <span
-                  className={`relative z-10 text-[11px] px-1.5 py-0.5 rounded-full ${
+                  className={`relative z-10 text-[11px] px-1.5 py-0.5 ${
                     isActive
                       ? 'bg-white/15 text-[#c8a845]'
                       : 'bg-surface text-gray-500'
@@ -659,29 +549,13 @@ export default function Projects() {
             transition={{ duration: 0.25 }}
             className="flex flex-col gap-8"
           >
-            {visibleProjects.length === 0 ? (
-              <div className="border border-dashed border-gray-300 bg-white rounded-xl p-10 sm:p-14 text-center">
-                <div className="w-12 h-12 rounded-full bg-surface border border-gray-200 flex items-center justify-center mx-auto mb-4">
-                  <Server className="w-5 h-5 text-accent" />
-                </div>
-                <h3 className="font-serif italic text-2xl text-ink mb-2">
-                  Backend Systems &amp; APIs
-                </h3>
-                <p className="text-gray-500 text-sm max-w-md mx-auto">
-                  Backend projects are ready to be added here. Send over the
-                  projects you&apos;d like to showcase and they&apos;ll appear
-                  upfront in this section.
-                </p>
-              </div>
-            ) : (
-              visibleProjects.map((project, i) => (
-                <ProjectCard
-                  key={`${project.category}-${project.title}`}
-                  project={project}
-                  index={i}
-                />
-              ))
-            )}
+            {visibleProjects.map((project, i) => (
+              <ProjectCard
+                key={`${project.category}-${project.title}`}
+                project={project}
+                index={i}
+              />
+            ))}
           </motion.div>
         </AnimatePresence>
 
