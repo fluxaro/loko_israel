@@ -28,6 +28,7 @@ const PROJECT_LIST = [
   {
     title: 'Deplogram',
     category: 'backend',
+    directPreview: true,
     tech: ['Node.js', 'Python', 'Go', 'GitHub CI/CD', 'HTTPS / TLS', 'Email API'],
     description:
       'A lightweight developer cloud and deployment platform for shipping production apps from GitHub. Automates runtime detection, build pipelines, TLS/HTTPS routing, encrypted secrets, one-click rollbacks, and live traffic/CPU metrics alongside CodePad, Storage, and Email APIs.',
@@ -380,7 +381,7 @@ function ProjectPreview({ project }) {
         </div>
       )}
       <iframe
-        src={proxyUrl(project.url)}
+        src={project.directPreview ? project.url : proxyUrl(project.url)}
         title={project.title}
         loading="eager"
         sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
