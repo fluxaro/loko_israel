@@ -384,7 +384,11 @@ function ProjectPreview({ project }) {
         src={project.directPreview ? project.url : proxyUrl(project.url)}
         title={project.title}
         loading="eager"
-        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+        sandbox={
+          project.directPreview
+            ? undefined
+            : 'allow-scripts allow-same-origin allow-forms allow-popups'
+        }
         onLoad={() => {
           clearTimeout(timerRef.current);
           setLoaded(true);
